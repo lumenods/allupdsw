@@ -3,7 +3,7 @@
   "project": "netmap",
   "title": "NetMap — карта сети",
   "repository": "https://github.com/lumenods/NetMap",
-  "latest": "1.32.0",
+  "latest": "1.32.1",
   "update_commands": {
     "linux": [
       "su -",
@@ -19,6 +19,20 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.32.1",
+      "date": "2026-12-02",
+      "type": "patch",
+      "changes": [
+        "Импорт Visio больше не теряет фигуры трафаретов без названия (опоры, ящики, муфты — в схеме Избербаша 1373 объекта): копии узнаются по картинке или имени фигуры внутри, остальные — строкой «Без названия №…» с картинкой.",
+        "Окно «что чем считать»: картинки трафаретов, как в Visio."
+      ],
+      "changes_en": [
+        "Visio import no longer drops shapes of unnamed stencils (poles, boxes, closures — 1373 objects in the Izberbash schema): copies are recognised by image or inner shape name, the rest appear as \"Unnamed #…\" rows with a picture.",
+        "Mapping dialog: stencil pictures as in Visio."
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.32.0",
       "date": "2026-11-22",
