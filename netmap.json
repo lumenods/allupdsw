@@ -3,7 +3,7 @@
   "project": "netmap",
   "title": "NetMap — карта сети",
   "repository": "https://github.com/lumenods/NetMap",
-  "latest": "1.32.1",
+  "latest": "1.32.2",
   "update_commands": {
     "linux": [
       "su -",
@@ -19,6 +19,22 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.32.2",
+      "date": "2026-12-02",
+      "type": "patch",
+      "changes": [
+        "Доимпорт недостающего из Visio: при повторном импорте того же файла в тот же проект — «Добавить только то, что раньше не импортировалось»; уже импортированное (сдвинутое, исправленное, удалённое, привязанное к OLT) не трогается и не дублируется.",
+        "«Отменить импорт»: каждый запуск отдельной строкой — доимпорт отменяется отдельно от первого импорта.",
+        "Окно подтверждения импорта называет число объектов, которые действительно будут добавлены."
+      ],
+      "changes_en": [
+        "Re-importing the missing Visio objects: importing the same file into the same project offers \"Add only what was not imported before\"; already imported objects (moved, edited, deleted, bound to an OLT) are left untouched and not duplicated.",
+        "\"Undo import\": each import run is a separate row — the add-on import can be undone separately from the first import.",
+        "The import confirmation shows the number of objects that will actually be added."
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.32.1",
       "date": "2026-12-02",
