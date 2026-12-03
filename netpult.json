@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.5.0",
+  "latest": "1.6.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,34 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "changes": [
+        "Модели устройств без этапов: модель описывает само устройство — как узнаётся (sysObjectID, sysDescr), вход, версия ПО, значения и поля формы; шаги — только в скриптах",
+        "Карточка модели: как узнаётся, вход, версия ПО, скрипты и шаблоны модели; «Узнать по IP» — ответ коммутатора по SNMP, какая модель его узнаёт, подсказка раздела match и чтение версии ПО",
+        "Выбор модели: побеждает самая точная — совпадение по sysDescr важнее, чем только по sysObjectID, более длинное правило точнее (копия модели под свой вариант коммутатора узнаёт его сама)",
+        "Новая модель SNR-S2990; готовые скрипты SNR (S2985G и S2990): snr-firmware, snr-full, snr-config, snr-save, snr-info и общий шаблон snr-base",
+        "Готовые скрипты D-Link DES-3200: dlink-des3200-full и dlink-des3200-config",
+        "Модели старого формата (шаги в описании модели) работают как раньше; «Перенести шаги в скрипт» делает из них обычный скрипт, нетронутые описания по умолчанию обновляются сами",
+        "Справка «Примеры моделей»: как связаны модель, шаблон и скрипт; новый коммутатор по шагам через «Узнать по IP»; копия модели под свой вариант (SNR-S2990G-48T); вход по ssh с enable и версией ПО по команде; скрипт для своей модели; подсказка «Как добавить модель» на вкладке «Модели устройств»",
+        "Справка агента: пример запуска готовой программы — диагностика NetDiag (BGBilling) с параметрами внутри аргумента (host={host}), только чтение; одновременный запуск на нескольких коммутаторах — «Одновременно коммутаторов» при запуске на списке",
+        "Понятное сообщение, если порт SNMP на коммутаторе закрыт (SNMP не включён или неверный IP)"
+      ],
+      "changes_en": [
+        "Device models without stages: a model describes the device itself — how it is detected (sysObjectID, sysDescr), login, firmware version, values and form fields; steps live only in scripts",
+        "Model card: detection, login, firmware version, the model's scripts and templates; “Identify by IP” — the switch's SNMP reply, which model detects it, a hint for the match section and the firmware version",
+        "Model selection: the most specific model wins — a sysDescr match beats a sysObjectID-only match, a longer rule is more specific (a copy of a model for your switch variant detects it by itself)",
+        "New SNR-S2990 model; ready-made SNR scripts (S2985G and S2990): snr-firmware, snr-full, snr-config, snr-save, snr-info and the shared snr-base template",
+        "Ready-made D-Link DES-3200 scripts: dlink-des3200-full and dlink-des3200-config",
+        "Old-format models (steps in the model description) keep working; “Move steps to a script” turns them into an ordinary script, untouched default descriptions are upgraded automatically",
+        "Help “Model examples”: how a model, a template and a script fit together; a new switch step by step with “Identify by IP”; a copy of a model for your variant (SNR-S2990G-48T); SSH login with enable and the firmware version from a command; a script for your model; a “How to add a model” hint on the “Device models” tab",
+        "Agent help: an example of running a ready-made program — NetDiag diagnostics (BGBilling) with parameters inside an argument (host={host}), read-only; running on several switches at once — “Switches at a time” when running on a list",
+        "A clear message when the switch's SNMP port is closed (SNMP disabled or wrong IP)"
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.5.0",
       "date": "2026-12-03",
