@@ -1,10 +1,10 @@
 {
   "$schema": "./schema/project.schema.json",
   "project": "netpult",
-  "title": "NetPult — запуск скриптов на серверах и настройка коммутаторов",
-  "title_en": "NetPult — remote scripts and switch provisioning",
+  "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
+  "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.4.0",
+  "latest": "1.5.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,40 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "changes": [
+        "Локальные скрипты (раздел «Настройка коммутаторов» стал «Локальные скрипты»): скрипт собирается из блоков — одна команда, один блок, порядок стрелками и перетаскиванием; команды по telnet/ssh и SNMP в одном скрипте; переменные — поля формы запуска (тип «файл» — так подключается прошивка); модели устройств отдельно от скриптов",
+        "Условия: модели скрипта по SNMP, условия запуска с сообщением (проверяются при «Проверить» и перед первой командой), условия блоков и групп без кода — сравнение, «содержит», regex, версия < ≤ > ≥; пропущенный блок — в журнале с причиной",
+        "Запуск на одном коммутаторе или списке: IP, диапазон 10.200.204.10-20, таблица ip;переменная со своими значениями; «Проверить» без изменений на коммутаторах — модель, версия ПО, условия, команды; неподходящие пропускаются и записываются с причиной; параллельность; чтение вывода в переменные (save_output, capture, get)",
+        "Готовые скрипты Eltex MES2408/2408C/2428: прошивка загрузчика и ПО по telnet или SNMP (смена образа, пауза, перезагрузка, проверка версии; коммутаторы с ПО не ниже нужного пропускаются), прошивка и настройка, настройка по шаблону, конфигурация файлом, сохранение, перезагрузка, информация; один шаблон по рабочей конфигурации MES2428 на три модели",
+        "Шаблоны: «Для моделей» галочками, переменные шаблона с описанием и вычисляемым значением по умолчанию (шлюз из IP), откуда возьмётся значение для каждой модели; шаблон из готового конфига — IP, шлюз, имя, VLAN и серверы становятся переменными",
+        "Конфигурация файлом: коммутатор забирает конфиг с TFTP NetPult по команде CLI или SNMP SET, задание ждёт скачивания и состояния; конфиг задания можно скачать",
+        "Файловые серверы: встроенный TFTP или tftpd-hpa, FTP (vsftpd) — настройка через веб; межсетевой экран: нужные порты, найденный экран, команды, NetPult сам открывает TFTP/FTP своими правилами (nftables, iptables), не трогая чужие",
+        "«Прошивки и файлы»: загрузка нескольких файлов с ходом загрузки, адреса TFTP/FTP, MD5 и SHA-256; файлы в параметрах скриптов агента (file: true); агент ставится и на сервер NetPult",
+        "Типы переменных с подсказками и одинаковой проверкой в браузере и на сервере, переменные групп, «Все переменные» с источником и приоритетом, комментарии блоков; общие таймаут ответа и пауза после команды",
+        "Описания моделей до 1.5.0 со своими шагами работают как раньше (скрипт «из описания модели»); массовый запуск по CSV и пробный прогон — в API",
+        "Страница API (OpenAPI), CI: тесты, CVE, краулер, выпуск; покрытие кода; закреплённые версии зависимостей, Go 1.26.11",
+        "Рекомендация: перед массовым запуском проверьте скрипт на одном коммутаторе (справка — «Перед массовым запуском», «Проверка на живом MES2428», tests/mes2400_live.py)"
+      ],
+      "changes_en": [
+        "Local scripts (the “Switch provisioning” section is now “Local scripts”): a script is built from blocks — one command, one block, reordered with arrows and drag and drop; telnet/ssh and SNMP commands in one script; variables are fields of the run form (the “file” type is how firmware is attached); device models are separate from scripts",
+        "Conditions: the script's models via SNMP, launch conditions with a message (checked at “Check” and before the first command), block and group conditions without code — comparison, “contains”, regex, version < ≤ > ≥; a skipped block is logged with the reason",
+        "Run on one switch or a list: IPs, a range like 10.200.204.10-20, a table ip;variable with per-switch values; “Check” changes nothing on the switches — model, firmware version, conditions, commands; non-matching switches are skipped and recorded with the reason; parallelism; reading output into variables (save_output, capture, get)",
+        "Ready scripts for Eltex MES2408/2408C/2428: bootloader and firmware over telnet or SNMP (image switch, pause, reboot, version check; switches whose firmware is not lower than required are skipped), firmware and configuration, configuration from a template, configuration as a file, saving, reboot, information; one template based on a working MES2428 configuration for three models",
+        "Templates: “For device models” checkboxes, template variables with a description and a computed default value (the gateway from the IP), where the value comes from for each model; a template from an existing configuration — IP, gateway, name, VLANs and servers become variables",
+        "Configuration as a file: the switch fetches the configuration from the NetPult TFTP by a CLI command or SNMP SET, the job waits for the download and the state; the job configuration can be downloaded",
+        "File servers: built-in TFTP or tftpd-hpa, FTP (vsftpd) — configured via the web; firewall: required ports, the firewall found, commands; NetPult opens TFTP/FTP itself with its own rules (nftables, iptables) without touching others",
+        "“Firmware and files”: uploading several files with progress, TFTP/FTP addresses, MD5 and SHA-256; files in agent script parameters (file: true); the agent can also be installed on the NetPult server",
+        "Variable types with hints and the same validation in the browser and on the server, group variables, “All variables” with source and priority, block comments; general reply timeout and pause after a command",
+        "Model descriptions from before 1.5.0 with their own steps keep working (a script “from the model description”); the CSV bulk run and the dry run are in the API",
+        "API page (OpenAPI), CI: tests, CVE, crawler, release; code coverage; pinned dependency versions, Go 1.26.11",
+        "Recommendation: before a mass run, check the script on one switch (help — “Before a mass run”, “Checking on a live MES2428”, tests/mes2400_live.py)"
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.4.0",
       "date": "2026-11-17",
