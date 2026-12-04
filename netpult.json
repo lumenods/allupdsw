@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.6.0",
+  "latest": "1.7.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,22 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.7.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Локальные пользователи без центра авторизации: «Доступ → Пользователи → + Новый локальный пользователь» — логин, имя, пароль (хранится только хеш) и роли; в карточке — «Задать пароль» (сеансы пользователя закрываются) и «Удалить пользователя»; форма входа по логину и паролю видна, пока есть локальные пользователи",
+        "Пользователи из local_users в central.yaml, добавленные после первого запуска, получают роли из файла (раньше — «нет ролей»)",
+        "Перенаправление с HTTP на HTTPS: установщик добавляет в сайт nginx блок на порту 80 (NETPULT_HTTP_PORT, 0 — без HTTP); заводской сайт nginx «default» отключается, чужие сайты не трогаются; порт 80 — в подсказке межсетевого экрана"
+      ],
+      "changes_en": [
+        "Local users without an auth center: “Access → Users → + New local user” — login, name, password (only the hash is stored) and roles; the card has “Set password” (the user's sessions are closed) and “Delete user”; the user name and password sign-in form is shown while there are local users",
+        "Users from local_users in central.yaml added after the first start get their roles from the file (previously “no roles”)",
+        "Redirect from HTTP to HTTPS: the installer adds a port 80 block to the nginx site (NETPULT_HTTP_PORT, 0 — no HTTP); the stock nginx “default” site is disabled, other sites are not touched; port 80 is in the firewall hint"
+      ]
+    },
     {
       "version": "1.6.0",
       "date": "2026-12-03",
