@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.7.0",
+  "latest": "1.8.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,36 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.8.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Пакеты (вкладка «Пакеты»): несколько скриптов по шагам на весь список коммутаторов — следующий шаг выполняется только для коммутаторов, успешно прошедших предыдущий; у каждого шага свои «одновременно», пауза между коммутаторами и значения переменных; история запусков; редактор шагов",
+        "Пакет можно поставить на паузу и продолжить с того же места или остановить на любом шаге (не начатые коммутаторы отменяются, идущие прерываются, следующие шаги не выполняются); пауза, продолжить и остановить — и у обычного запуска скрипта на списке",
+        "Пакеты гибко настраиваются: у шага — для каких коммутаторов он выполняется (успешно прошедших предыдущий, с ошибкой в предыдущем или всех), ожидание подтверждения перед шагом, автопауза после N ошибок; значения, полученные с коммутатора (например, абонентский VLAN по SNMP), переносятся в следующие шаги — у каждого коммутатора своё",
+        "«Изменить на ходу»: «одновременно» и пауза между коммутаторами меняются у идущего запуска на списке и у идущего и следующих шагов пакета",
+        "Готовый пакет «Eltex MES24xx: прошивка всех, затем перезагрузка по одному»: прошивка всех без перезагрузки, затем перезагрузка по одному с паузой 60 с, затем проверка версии; у скрипта прошивки MES24xx — параметр «Перезагрузить после прошивки»",
+        "Готовый скрипт «SNR: VLAN абонентского порта» (snr-port-vlan, только чтение): режим и native VLAN абонентского порта по SNMP из частной MIB SNR — ветка выбирается по производителю из sysObjectID (SNR/НАГ 40418 — 40418.7.100, старая DCN 6339 — 6339.100); VLAN переносится в следующие шаги пакета. Переменные vendor_id и vendor_oid (производитель из sysObjectID); запасные OID в блоке get («OID1 | OID2»)",
+        "Условия по значению, полученному с коммутатора: проверка «VLAN в списке» (abon_vlan is in_vlans('100-199,300')) — в условиях блоков и групп, условиях запуска и шаблонах, в конструкторе условий — «VLAN в списке» / «VLAN не в списке»; например, отключить user control на абонентском порту SNR только для VLAN из списка",
+        "Пауза между запусками коммутаторов при запуске на списке («Пауза между запусками коммутаторов, с», 0–3600; в API — gap): следующий коммутатор начинает не раньше, чем через столько секунд после предыдущего — при массовой прошивке коммутаторы не перезагружаются все сразу; ожидание видно в журнале задания, остановить можно и во время паузы",
+        "«Команды скрипта» на вкладке «Запуск»: все блоки по группам в порядке выполнения — команды, SNMP SET, паузы, проверки — с комментариями и условиями (только просмотр)",
+        "Номер версии — рядом с названием NetPult в шапке всех страниц"
+      ],
+      "changes_en": [
+        "Packages (the “Packages” tab): several scripts run step by step on the whole list of switches — the next step runs only for the switches that passed the previous one; each step has its own “at once” value, pause between switches and variable values; run history; step editor",
+        "A package can be paused and resumed from the same place, or stopped at any step (switches not yet started are cancelled, running ones are interrupted, the following steps are not run); pause, resume and stop also work for an ordinary script run on a list",
+        "Packages are configurable: for a step — which switches it runs for (those that passed the previous step, those with an error in it, or all), waiting for confirmation before the step, auto-pause after N errors; values received from a switch (for example, the subscriber VLAN via SNMP) are carried to the following steps — each switch with its own value",
+        "“Change on the fly”: “at once” and the pause between switches can be changed for a running list run and for the running and following steps of a package",
+        "Supplied package “Eltex MES24xx: flash all, then reboot one at a time”: flashing all without a reboot, then a reboot one at a time with a 60 s pause, then a version check; the MES24xx flashing script has a “Reboot after flashing” parameter",
+        "Shipped script “SNR: subscriber port VLAN” (snr-port-vlan, read-only): the subscriber port mode and native VLAN via SNMP from the SNR private MIB — the branch is chosen by the vendor from sysObjectID (SNR/NAG 40418 — 40418.7.100, old DCN 6339 — 6339.100); the VLAN is carried to the next package steps. The vendor_id and vendor_oid variables (the vendor from sysObjectID); fallback OIDs in the get block (“OID1 | OID2”)",
+        "Conditions on a value obtained from the switch: the “VLAN in the list” check (abon_vlan is in_vlans('100-199,300')) — in block and group conditions, launch conditions and templates; the condition builder has “VLAN in the list” / “VLAN not in the list”; for example, turn off user control on an SNR subscriber port only for VLANs from a list",
+        "Pause between switch starts when running on a list (“Pause between switch starts, s”, 0–3600; gap in the API): the next switch starts no sooner than this many seconds after the previous one, so during a mass firmware update the switches do not all reboot at once; the wait is shown in the job log, and a job can be stopped during the pause",
+        "“Script commands” on the Run tab: all blocks by group in the order they run — commands, SNMP SET, pauses, checks — with comments and conditions (view only)",
+        "The version number is next to the NetPult name in the header of every page"
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-12-04",
