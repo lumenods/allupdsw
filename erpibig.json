@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.12.0",
+  "latest": "1.13.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,27 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.13.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "changes": [
+        "Новое: филиалы — биллинги BGBilling и Zabbix группируются в филиал организации; до 20 биллингов, у каждого свои правила мастера",
+        "Новое: один Zabbix на несколько филиалов — OLT ищется по IP; токены Zabbix хранятся зашифрованными",
+        "Новое: права по филиалам — сотрудники филиала, группы центра авторизации, право «Все филиалы» в роли",
+        "Новое: биллинг абонента в поиске, карточке и при звонке; филиал заявки и фильтр по филиалу",
+        "Изменено: абоненты биллинга №1 сохраняют номера, следующих биллингов — (N−1)·100000000 + ID договора"
+      ],
+      "changes_en": [
+        "New: branches — BGBilling billings and Zabbix servers are grouped into an organization branch; up to 20 billings, each with its own wizard rules",
+        "New: one Zabbix for several branches — OLTs are found by IP; Zabbix tokens are stored encrypted",
+        "New: per-branch access — branch members, auth center groups, the “All branches” role permission",
+        "New: subscriber billing in search, card and call popup; ticket branch and branch filter",
+        "Changed: billing #1 subscribers keep their ids; further billings use (N−1)·100000000 + contract ID"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.12.0",
       "date": "2026-12-04",
