@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.11.1",
+  "latest": "1.12.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.12.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "changes": [
+        "Новое: мастер BGBilling — шаг «Типы устройств»: все типы из BGBilling, сколько распознано, правило на тип в один щелчок",
+        "Новое: маски с примерами вместо регулярных выражений — несколько масок на устройство, проверка примера сразу при вводе, значение из частей шаблоном (1/{board}/{port})",
+        "Новое: у типа устройства — своё имя элементов ONU в Zabbix (OLT разных моделей)",
+        "Изменено: встроенные правила записаны масками; прежние правила из выражений работают"
+      ],
+      "changes_en": [
+        "New: BGBilling wizard “Device types” step — all BGBilling types, how many are recognized, a rule per type in one click",
+        "New: masks with examples instead of regular expressions — several masks per device, examples checked while typing, values built from parts (1/{board}/{port})",
+        "New: a device type can have its own ONU item name in Zabbix (OLTs of different models)",
+        "Changed: built-in rules are written as masks; earlier expression rules keep working"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.11.1",
       "date": "2026-11-27",
