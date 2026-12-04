@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.13.0",
+  "latest": "1.14.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,27 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.14.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "changes": [
+        "Новое: телефония по филиалам — несколько АТС, АТС у сотрудника, входящие линии со своими филиалами; звонящий ищется в биллингах филиалов линии",
+        "Новое: аварии, зоны NetMap, склады (с перемещением между ними) и отчёты разделены по филиалам",
+        "Новое: netdiag у каждого биллинга свой",
+        "Новое: иконка ErpiBig",
+        "Изменено: уведомления уходят только сотрудникам филиала события; центральный склад стал складом первого филиала"
+      ],
+      "changes_en": [
+        "New: per-branch telephony — several PBXs, a PBX per employee, incoming lines with their own branches; callers are looked up in the billings of the line’s branches",
+        "New: incidents, NetMap zones, warehouses (with transfers between them) and reports are split by branch",
+        "New: each billing has its own netdiag",
+        "New: ErpiBig icon",
+        "Changed: notifications go only to staff of the event’s branch; the central warehouse became the first branch’s warehouse"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.13.0",
       "date": "2026-12-04",
