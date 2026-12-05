@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.9.0",
+  "latest": "1.9.1",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,18 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.9.1",
+      "date": "2026-12-05",
+      "type": "patch",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "SNR: user control на абонентском порту выключается двумя командами — сначала no ip dhcp snooping binding user-control max-user, затем no ip dhcp snooping binding user-control (проверено на SNR-S2985G); исправлены скрипт snr-port-user-control и шаблон snr-base"
+      ],
+      "changes_en": [
+        "SNR: user control on a subscriber port is turned off with two commands — first no ip dhcp snooping binding user-control max-user, then no ip dhcp snooping binding user-control (checked on SNR-S2985G); the snr-port-user-control script and the snr-base template are fixed"
+      ]
+    },
     {
       "version": "1.9.0",
       "date": "2026-12-05",
