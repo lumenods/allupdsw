@@ -3,7 +3,7 @@
   "project": "netmap",
   "title": "NetMap — карта сети",
   "repository": "https://github.com/lumenods/NetMap",
-  "latest": "1.32.2",
+  "latest": "1.32.3",
   "update_commands": {
     "linux": [
       "su -",
@@ -19,6 +19,20 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.32.3",
+      "date": "2026-12-05",
+      "type": "patch",
+      "changes": [
+        "Подложка по умолчанию снова применяется: запоминается только выбранное вами в меню, а смена подложки по умолчанию (системной или проекта) открывает новую у всех.",
+        "Правка справочника по неверному номеру записи — «не найдена» вместо ошибки сервера."
+      ],
+      "changes_en": [
+        "The default basemap applies again: only basemaps you pick in the menu are remembered, and changing the default (system or project) opens the new one for everyone.",
+        "Editing a reference record by an invalid id returns \"not found\" instead of a server error."
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.32.2",
       "date": "2026-12-02",
