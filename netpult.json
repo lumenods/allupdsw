@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.8.0",
+  "latest": "1.9.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,24 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-05",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Исключения — правила «если условие — задать переменные» (раздел exceptions) в районах (общие и у района), шаблонах, моделях, скриптах, пакетах и шагах пакета: любое условие (VLAN, IP, район, модель, версия ПО, значение формы или полученное с коммутатора), любые переменные; условие с ещё не полученным значением ждёт — правила пересчитываются по ходу задания; сработавшие видны в журнале",
+        "Конструктор исключений в интерфейсе: «+ исключение», условие без кода (в том числе «VLAN в списке»), «то задать переменные» и пояснение — в сборке скрипта, редакторе пакета (для всех шагов и у шага), карточке шаблона (видно в «Предпросмотре»), у моделей и в «Районах и переменных» (пишет раздел exceptions в текст описания)",
+        "Шаблон snr-base: необязательный блок абонентских портов (abon_ports, abon_vlan) с исключением — для VLAN из списка «VLAN без user control» строки user control заменяются на no ip dhcp snooping binding user-control",
+        "Готовый скрипт «SNR: user control на абонентском порту по VLAN» (snr-port-user-control): читает VLAN абонентского порта по SNMP (или берёт переданный из предыдущего шага пакета); для VLAN из списка «VLAN без user control» — no ip dhcp snooping binding user-control, для остальных — по выбору включить (ip dhcp snooping binding user-control и max-user N) или не трогать; write, если что-то менялось"
+      ],
+      "changes_en": [
+        "Exceptions — “if a condition holds — set variables” rules (the exceptions section) in districts (common and per district), templates, models, scripts, packages and package steps: any condition (VLAN, IP, district, model, firmware version, a form value or a value read from the switch), any variables; a condition with a value not obtained yet waits — the rules are re-evaluated during the job; applied rules are shown in the log",
+        "Exceptions builder in the interface: “+ exception”, a no-code condition (including “VLAN in list”), “then set variables” and a note — in the script builder, the package editor (for all steps and per step), the template card (shown in “Preview”), models and “Districts and variables” (writes the exceptions section into the description text)",
+        "The snr-base template: an optional subscriber port block (abon_ports, abon_vlan) with an exception — for VLANs from the “VLANs without user control” list the user control lines are replaced with no ip dhcp snooping binding user-control",
+        "Shipped script “SNR: user control on the subscriber port by VLAN” (snr-port-user-control): reads the subscriber port VLAN via SNMP (or takes the one passed from the previous package step); for VLANs from the “VLANs without user control” list — no ip dhcp snooping binding user-control, for others — by choice turn it on (ip dhcp snooping binding user-control and max-user N) or leave as is; write if something changed"
+      ]
+    },
     {
       "version": "1.8.0",
       "date": "2026-12-04",
