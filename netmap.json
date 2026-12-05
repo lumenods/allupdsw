@@ -3,7 +3,7 @@
   "project": "netmap",
   "title": "NetMap — карта сети",
   "repository": "https://github.com/lumenods/NetMap",
-  "latest": "1.32.3",
+  "latest": "1.32.4",
   "update_commands": {
     "linux": [
       "su -",
@@ -19,6 +19,20 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.32.4",
+      "date": "2026-12-05",
+      "type": "patch",
+      "changes": [
+        "Безопасность: список оборудования в карточке объекта, схеме узла и схеме дома, а также IP и MAC в поиске — только по правам на этот объект (раньше хватало права где-нибудь, например в своей зоне или слое).",
+        "Карточка объекта не показывает разделы, на которые у пользователя нет прав на этот объект."
+      ],
+      "changes_en": [
+        "Security: the equipment list in the object card, node scheme and building scheme, and IP/MAC in search are shown only with rights on that object (previously a right anywhere, e.g. in one zone or layer, was enough).",
+        "The object card hides sections the user has no rights to for that object."
+      ],
+      "min_upgrade_from": "1.0.0"
+    },
     {
       "version": "1.32.3",
       "date": "2026-12-05",
