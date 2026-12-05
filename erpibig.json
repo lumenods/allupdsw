@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.15.0",
+  "latest": "1.15.1",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,19 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.15.1",
+      "date": "2026-12-05",
+      "type": "patch",
+      "changes": [
+        "Исправлено: с новейшими пакетами (FastAPI 0.165 и opentelemetry-api 1.46) каждый запрос давал ошибку 500 — версия opentelemetry-api ограничена"
+      ],
+      "changes_en": [
+        "Fixed: with the newest packages (FastAPI 0.165 and opentelemetry-api 1.46) every request returned error 500 — opentelemetry-api version is now capped"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.15.0",
       "date": "2026-12-05",
