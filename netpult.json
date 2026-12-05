@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.9.1",
+  "latest": "1.9.2",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,18 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.9.2",
+      "date": "2026-12-05",
+      "type": "patch",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Магистральные порты SNR (uplink_ports модели: 1/0/25-28): при настройке по шаблону snr-base — trunk, но порт, на котором сейчас клиент (switchport access vlan N), остаётся абонентским со своим VLAN и user control по списку; скрипты «SNR: настройка по шаблону» и «SNR: прошивка и настройка» перед конфигурацией читают текущую (cur_config); в шаблонах — функции ports, iface и regex_search"
+      ],
+      "changes_en": [
+        "SNR trunk ports (the model's uplink_ports: 1/0/25-28): with the snr-base template they become trunk, but a port with a client on it now (switchport access vlan N) stays a subscriber port with its VLAN and user control by the list; the “SNR: configuration from a template” and “SNR: firmware and configuration” scripts read the current configuration (cur_config) first; templates get the ports, iface and regex_search functions"
+      ]
+    },
     {
       "version": "1.9.1",
       "date": "2026-12-05",
