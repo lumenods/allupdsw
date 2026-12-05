@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.14.0",
+  "latest": "1.15.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,23 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.15.0",
+      "date": "2026-12-05",
+      "type": "minor",
+      "changes": [
+        "Новое: снижение лимита договора из карточки абонента и из заявки — запись в BGBilling через API (ContractLimitService), лимит по сроку возвращает сам BGBilling",
+        "Новое: правила снижения по ролям (сумма, срок, сколько раз за 30 дней на договор) и страница «Лимиты» с журналом и итогами по сотрудникам",
+        "Новое: права «Снижение лимита договора» и «Правила снижения лимита по ролям и журнал снижений»"
+      ],
+      "changes_en": [
+        "New: lowering a contract limit from the subscriber card and from a ticket — written to BGBilling via its API (ContractLimitService), BGBilling restores the limit when the period ends",
+        "New: lowering rules by role (amount, period, times per 30 days per contract) and the Limits page with a log and totals by employee",
+        "New: permissions “Lower contract limit” and “Limit lowering rules by role and lowering log”"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.14.0",
       "date": "2026-12-04",
