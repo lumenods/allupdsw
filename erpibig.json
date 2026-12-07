@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.19.2",
+  "latest": "1.19.3",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,19 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.19.3",
+      "date": "2026-12-07",
+      "type": "patch",
+      "changes": [
+        "Справка «Телефония»: кому придёт звонок, настройка FreePBX и ERP по шагам, пример с очередью; слайд с примером в презентации"
+      ],
+      "changes_en": [
+        "“Telephony” help: who receives a call, FreePBX and ERP setup step by step, a queue example; a slide with the example in the presentation"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.19.2",
       "date": "2026-12-07",
