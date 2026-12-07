@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.17.1",
+  "latest": "1.18.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.18.0",
+      "date": "2026-12-07",
+      "type": "minor",
+      "changes": [
+        "История диагностики из BGBilling хранится в базе ERP: netdiag 0.11 присылает запуски по HTTPS — своя MariaDB и порт 3306 не нужны",
+        "«История диагностики» в BGBilling показывает запуски из ERP и из BGBilling вместе",
+        "Токен netdiag → ERP в «Настройки → История диагностики» и готовые строки для настройки netdiag",
+        "Рекомендуемые права в BGBilling для ERP: пользователь реплики MySQL и пользователь API"
+      ],
+      "changes_en": [
+        "The BGBilling diagnostics history is stored in the ERP database: netdiag 0.11 sends runs over HTTPS — no separate MariaDB or port 3306 needed",
+        "“Diagnostics history” in BGBilling shows runs from ERP and from BGBilling together",
+        "netdiag → ERP token in “Settings → Diagnostics history” with ready-to-paste netdiag settings",
+        "Recommended BGBilling permissions for ERP: MySQL replica user and API user"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.17.1",
       "date": "2026-12-07",
