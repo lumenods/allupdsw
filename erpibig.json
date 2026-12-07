@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.17.0",
+  "latest": "1.17.1",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,19 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.17.1",
+      "date": "2026-12-07",
+      "type": "patch",
+      "changes": [
+        "Исправлено: предупреждение nginx «listen ... http2 is deprecated» при установке на Debian 13 — конфиг переводится на «http2 on;»"
+      ],
+      "changes_en": [
+        "Fixed: the nginx warning “listen ... http2 is deprecated” during installation on Debian 13 — the config is switched to “http2 on;”"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.17.0",
       "date": "2026-12-07",
