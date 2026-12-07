@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.18.0",
+  "latest": "1.19.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.19.0",
+      "date": "2026-12-07",
+      "type": "minor",
+      "changes": [
+        "История запусков из BGBilling хранится в базе netdiag на сервере биллинга, ERP только читает её — серверу биллинга доступ к ERP не нужен",
+        "Подключение к базе netdiag полями в «Настройки → BGBilling» (пароль зашифрован), проверка показывает число запусков",
+        "Пометка и фильтр «из биллинга» в истории диагностики",
+        "Исправлено: база netdiag, заданная в «Настройках», не читалась"
+      ],
+      "changes_en": [
+        "The history of runs from BGBilling is kept in the netdiag database on the billing server; ERP only reads it — the billing server needs no access to ERP",
+        "netdiag database connection as fields in “Settings → BGBilling” (password encrypted); the check shows the number of runs",
+        "“from billing” mark and filter in the diagnostics history",
+        "Fixed: the netdiag database set in Settings was not read"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.18.0",
       "date": "2026-12-07",
