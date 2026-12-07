@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.16.0",
+  "latest": "1.17.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.17.0",
+      "date": "2026-12-07",
+      "type": "minor",
+      "changes": [
+        "Склад: карточка позиции — артикул, производитель, модель, цена, гарантия, описание; изменение позиции",
+        "Наполнение склада: типовые позиции провайдера одной кнопкой, номенклатура и приход таблицей из Excel/CSV",
+        "Приход с поставщиком, накладной и ценой; у оборудования — гарантия до, поставщик; сумма остатков и выгрузка в Excel",
+        "«Справка» в меню (руководство со скриншотами и PDF), номер версии — рядом с названием"
+      ],
+      "changes_en": [
+        "Warehouse: item card — SKU, vendor, model, price, warranty, description; items can be edited",
+        "Filling the warehouse: typical ISP items in one click, items and receipts from an Excel/CSV table",
+        "Receipts with supplier, waybill and price; warranty and supplier per device; stock value and Excel export",
+        "“Help” in the menu (manual with screenshots and PDF), version number next to the product name"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.16.0",
       "date": "2026-12-07",
