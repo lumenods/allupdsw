@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.19.3",
+  "latest": "1.19.4",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,21 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.19.4",
+      "date": "2026-12-07",
+      "type": "patch",
+      "changes": [
+        "Подсказки «?» показываются сразу при наведении и по нажатию на телефоне",
+        "«Телефония»: инструкции под полями (AMI, софтфон, база CDR, записи), адрес базы CDR собирается из полей"
+      ],
+      "changes_en": [
+        "“?” hints appear immediately on hover and on tap on phones",
+        "“Telephony”: step-by-step help under the fields (AMI, softphone, CDR database, recordings); the CDR database address is built from fields"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.19.3",
       "date": "2026-12-07",
