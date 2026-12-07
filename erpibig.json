@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.19.1",
+  "latest": "1.19.2",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,19 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.19.2",
+      "date": "2026-12-07",
+      "type": "patch",
+      "changes": [
+        "Справка: отдельный раздел «netdiag: установка и подключение» — по шагам на сервере BGBilling и в ERP"
+      ],
+      "changes_en": [
+        "Help: a separate section “netdiag: installation and connection” — step by step on the BGBilling server and in ERP"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.19.1",
       "date": "2026-12-07",
