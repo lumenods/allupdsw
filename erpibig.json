@@ -4,7 +4,7 @@
   "title": "ErpiBig — ERP/CRM провайдера",
   "title_en": "ErpiBig — ISP ERP/CRM",
   "repository": "https://github.com/lumenods/erpibig",
-  "latest": "1.15.2",
+  "latest": "1.16.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -15,6 +15,25 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-07",
+      "type": "minor",
+      "changes": [
+        "Раздел «Настройки»: в меню — рабочая зона и один пункт «Настройки» с оглавлением (подключения, работа служб, сотрудники, сервис)",
+        "Zabbix, телефония, NetMap, уведомления, аварии и проверка доступности, вход, общие параметры — из панели, без правки erpibig.env и перезапуска; пароли и токены зашифрованы",
+        "BGBilling из панели: реплика MySQL, API BGBilling и база netdiag у каждого биллинга, встроенные запросы без файла",
+        "Плашка «Телефония не настроена» — только администратору"
+      ],
+      "changes_en": [
+        "“Settings” section: the menu shows the work area and a single “Settings” item with a table of contents (connections, services, staff, maintenance)",
+        "Zabbix, telephony, NetMap, notifications, incidents and availability checks, login and general options are set in the panel, without editing erpibig.env or restarting; passwords and tokens are encrypted",
+        "BGBilling from the panel: MySQL replica, BGBilling API and netdiag database per billing, built-in queries without a file",
+        "The “Telephony is not configured” widget is shown to administrators only"
+      ],
+      "breaking": false,
+      "security": false
+    },
     {
       "version": "1.15.2",
       "date": "2026-12-07",
