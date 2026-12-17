@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.10.0",
+  "latest": "1.11.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,24 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.11.0",
+      "date": "2026-12-17",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Пакет «Eltex MES24xx: прошивка через консоль и временный IP» (был «через консоль — временный IP, прошивка по IP, настройка»): коммутатор подключают консольным кабелем к консольному серверу и гигабитным портом — в VLAN, проброшенный напрямую до сервера NetPult. Шаг 1 через консоль ставит временный IP на этот VLAN — параметр «VLAN для прошивки»: 1 — interface vlan 1, порт любой; другой номер — гигабитный порт в access (или trunk) этого VLAN и interface vlan N; затем SNMP, сохранение и ожидание ответа по SNMP (нет ответа — остановка до прошивки). Шаг 2 по временному IP — прошивка, перезагрузка, проверка версии",
+        "Скрипт «Eltex MES24xx: настройка по шаблону через консоль с проверкой» (eltex-mes24xx-console-config) — отдельный запуск после прошивки с рабочим IP: конфигурация из шаблона через консоль, сохранение и проверка show running-config через консоль (IP управления, абонентский VLAN, VLAN белых IP, шлюз)",
+        "Шаблон-пример eltex-mes2400-white для абонентов с белым IP: как eltex-mes2400-base, порты из «Порты абонентов с белым IP» (white_ports) — в VLAN белых IP (white_vlan, по умолчанию 1240); выбирается вручную при запуске",
+        "Блок wait_snmp: ok: \"*\" — любой ответ (например дождаться, пока коммутатор ответит по SNMP)"
+      ],
+      "changes_en": [
+        "Package “Eltex MES24xx: firmware through the console and a temporary IP” (was “through the console — temporary IP, firmware by IP, configuration”): the switch is connected with a console cable to the console server and with a gigabit port to a VLAN passed straight to the NetPult server. Step 1 through the console sets a temporary IP on this VLAN — the “Firmware VLAN” parameter: 1 — interface vlan 1, any port; another number — the gigabit port in access (or trunk) of this VLAN and interface vlan N; then SNMP, saving and waiting for an SNMP answer (no answer — stop before the firmware update). Step 2 by the temporary IP — firmware, reboot, version check",
+        "Script “Eltex MES24xx: configuration from a template through the console with a check” (eltex-mes24xx-console-config) — a separate run after the firmware update with the working IP: the template configuration through the console, saving and a show running-config check through the console (management IP, subscriber VLAN, public IP VLAN, gateway)",
+        "Example template eltex-mes2400-white for subscribers with public IPs: like eltex-mes2400-base, ports from “Ports of subscribers with public IPs” (white_ports) go to the public IP VLAN (white_vlan, default 1240); chosen manually at launch",
+        "wait_snmp block: ok: \"*\" — any answer (for example to wait until the switch answers SNMP)"
+      ]
+    },
     {
       "version": "1.10.0",
       "date": "2026-12-16",
