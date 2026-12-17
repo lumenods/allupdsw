@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.12.1",
+  "latest": "1.12.2",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,22 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.12.2",
+      "date": "2026-12-17",
+      "type": "patch",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "SNR: приглашение командной строки в моделях SNR-S2985G и SNR-S2990 распознаёт режим порта (SNR-S2985G-24T(Config-If-Ethernet1/0/25)#, по документации SNR) — раньше после interface ethernet … задание ждало приглашение до таймаута (шаблон snr-base, скрипты через консоль). Модели с прежним приглашением из поставки (в том числе сохранённые раньше в интерфейсе) обновляются сами; если вы задавали своё приглашение — замените cli.prompt на [\\w.-]+ ?(\\([\\w./-]+\\))?[>#]\\s*$",
+        "Скрипт «SNR: настройка по шаблону через консоль с проверкой»: проверка VLAN белых IP находила VLAN только при пустом списке портов — исправлено",
+        "Эмулятор SNR в тестах переходит в режимы Config-If-Ethernet…, Config-If-Vlan…, Config-Vlan… как настоящий коммутатор; скрипты SNR через консоль проверяются настоящим прогоном"
+      ],
+      "changes_en": [
+        "SNR: the command prompt in the SNR-S2985G and SNR-S2990 models recognises the port mode (SNR-S2985G-24T(Config-If-Ethernet1/0/25)#, per the SNR manual) — before, after interface ethernet … a job waited for the prompt until the timeout (the snr-base template, console scripts). If you edited an SNR model in the interface, replace its cli.prompt with [\\w.-]+ ?(\\([\\w./-]+\\))?[>#]\\s*$",
+        "The “SNR: configuration from a template through the console with a check” script: the public IP VLAN check is fixed",
+        "The SNR emulator in the tests enters Config-If-Ethernet…, Config-If-Vlan…, Config-Vlan… modes like a real switch; SNR console scripts are checked by a real run"
+      ]
+    },
     {
       "version": "1.12.1",
       "date": "2026-12-17",
