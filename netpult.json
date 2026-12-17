@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.9.2",
+  "latest": "1.10.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,24 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.10.0",
+      "date": "2026-12-16",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Консольные серверы (например USR-TCP232-410S): справочник в «Общих настройках» — адрес, порты COM (название = TCP-порт), необязательный вход на сам консольный сервер (логин, пароль, приглашения), перевод строки; «Проверить порты». При запуске скрипта или пакета на одном коммутаторе — «Подключение: через консольный сервер» и модель коммутатора: команды идут в COM-порт (вход на коммутатор — как у модели), проверка модели по SNMP пропускается, перезагрузка — с ожиданием и повторным входом через консоль, в конце — выход с коммутатора; шаги SNMP и TFTP идут по IP из формы (например временному). Один COM-порт — одно задание",
+        "Шаги пакета — с подключением «как выбрано при запуске», «через консольный сервер» или «напрямую по IP»; новый вариант «для кого шаг»: все, кроме упавших в предыдущем шаге (пропущенные по условию — тоже). Готовый пакет «Eltex MES24xx: через консоль — временный IP, прошивка по IP, настройка» и скрипт «Eltex MES24xx: временный IP через консоль» (eltex-mes24xx-console-ip)",
+        "Вкладка «Фильтры»: справочник фильтров и проверок по группам (IP-адреса, VLAN, порты, числа, текст, конфигурация, MAC, версии ПО) с примерами и кнопкой «Попробовать», песочница формул (значение или условие от IP, района и своих значений) и готовые формулы по типу переменной — они же подсказываются списком при вводе значения по умолчанию у переменных шаблона и скрипта. Новые фильтры: octet, ip_add, ip_host, ip_network, ip_mask, ip_wildcard, ip_hex, in_net, mac, vlans, vlan_ranges, port_num, port_ranges, regex_findall, regex_replace, lines, translit, pad. Например абонентский VLAN из IP: {{ 1000 + ip|octet(4) }} — 10.200.201.25 → 1025",
+        "Формула в значении переменной, введённом при запуске («Свои значения переменных»), вычисляется так же, как в значении по умолчанию"
+      ],
+      "changes_en": [
+        "Console servers (for example USR-TCP232-410S): a list in “General settings” — address, COM ports (name = TCP port), optional login to the console server itself (login, password, prompts), line ending; “Check ports”. When running a script or package on one switch — “Connection: through a console server” and the switch model: commands go to the COM port (switch login as for the model), the SNMP model check is skipped, reboot waits and logs in again through the console, at the end the session logs out of the switch; SNMP and TFTP steps go to the IP from the form (for example a temporary one). One COM port — one job",
+        "Package steps get a connection: “as chosen at launch”, “through a console server” or “directly by IP”; a new “who runs the step” option: all except those failed in the previous step (also those skipped by a condition). Ready-made package “Eltex MES24xx: through the console — temporary IP, firmware by IP, configuration” and script “Eltex MES24xx: temporary IP through the console” (eltex-mes24xx-console-ip)",
+        "“Filters” tab: a reference of filters and tests by group (IP addresses, VLAN, ports, numbers, text, configuration, MAC, firmware versions) with examples and a “Try” button, a formula sandbox (a value or condition from the IP, district and your values) and ready-made formulas by variable type — also suggested as a list while typing the default value of template and script variables. New filters: octet, ip_add, ip_host, ip_network, ip_mask, ip_wildcard, ip_hex, in_net, mac, vlans, vlan_ranges, port_num, port_ranges, regex_findall, regex_replace, lines, translit, pad. For example the subscriber VLAN from the IP: {{ 1000 + ip|octet(4) }} — 10.200.201.25 → 1025",
+        "A formula in a variable value entered at launch (“Your variable values”) is computed the same way as in a default value"
+      ]
+    },
     {
       "version": "1.9.2",
       "date": "2026-12-05",
