@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.12.0",
+  "latest": "1.12.1",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,18 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.12.1",
+      "date": "2026-12-17",
+      "type": "patch",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Абоненты с белым IP — прямо в шаблонах eltex-mes2400-base и snr-base: поля «VLAN белых IP» (white_vlan, по умолчанию 1240) и «Порты абонентов с белым IP» (white_ports) — порты настраиваются как абонентские, отличается только VLAN; поле есть и в полных пакетах «прошивка и настройка через консоль», скрипты настройки через консоль проверяют VLAN белых IP. Отдельный шаблон eltex-mes2400-white больше не поставляется (на установленных серверах остаётся, можно удалить)"
+      ],
+      "changes_en": [
+        "Subscribers with public IPs — right in the eltex-mes2400-base and snr-base templates: the “Public IP VLAN” (white_vlan, default 1240) and “Ports of subscribers with public IPs” (white_ports) fields — the ports are configured like subscriber ports, only the VLAN differs; the field is also in the full “firmware and configuration through the console” packages, and the console configuration scripts check the public IP VLAN. The separate eltex-mes2400-white template is no longer shipped (it stays on installed servers and can be deleted)"
+      ]
+    },
     {
       "version": "1.12.0",
       "date": "2026-12-17",
