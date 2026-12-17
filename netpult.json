@@ -4,7 +4,7 @@
   "title": "NetPult — запуск скриптов на серверах и локальные скрипты для коммутаторов",
   "title_en": "NetPult — remote scripts and local scripts for switches",
   "repository": "https://github.com/lumenods/NetPult",
-  "latest": "1.11.0",
+  "latest": "1.12.0",
   "update_commands": {
     "linux": [
       "su -",
@@ -22,6 +22,22 @@
     ]
   },
   "versions": [
+    {
+      "version": "1.12.0",
+      "date": "2026-12-17",
+      "type": "minor",
+      "min_upgrade_from": "1.0.0",
+      "changes": [
+        "Полные пакеты «Eltex MES24xx: прошивка и настройка через консоль» и «SNR: прошивка и настройка через консоль»: через консоль — временный IP, по временному IP — прошивка, снова через консоль — шаблон и проверка show running-config. В форме IP — рабочий, «Временный IP для прошивки» (temp_ip) — адрес из сети VLAN прошивки",
+        "Временный IP (переменная temp_ip): если задан, SNMP, TFTP и telnet/ssh по IP идут на него, а IP задания остаётся рабочим (район, переменные, конфигурация); в журнале — строка «Временный IP … (temp_ip)»",
+        "SNR через консольный сервер: пакет «SNR: прошивка через консоль и временный IP», скрипты «SNR: временный IP через консоль» (VLAN для прошивки, порт в access или trunk, SNMP, write, ожидание ответа по SNMP) и «SNR: настройка по шаблону через консоль с проверкой» (snr-base, затем по show running-config — hostname, IP управления, ip default-gateway, абонентский VLAN)"
+      ],
+      "changes_en": [
+        "Full packages “Eltex MES24xx: firmware and configuration through the console” and “SNR: firmware and configuration through the console”: through the console — a temporary IP, by the temporary IP — firmware, through the console again — the template and a show running-config check. In the form the IP is the working one, “Temporary IP for firmware” (temp_ip) is an address from the firmware VLAN network",
+        "Temporary IP (the temp_ip variable): if set, SNMP, TFTP and telnet/ssh by IP go to it, while the job IP stays the working one (district, variables, configuration); the job log has the line “Temporary IP … (temp_ip)”",
+        "SNR through a console server: the “SNR: firmware through the console and a temporary IP” package, the scripts “SNR: temporary IP through the console” (firmware VLAN, the port in access or trunk, SNMP, write, waiting for an SNMP answer) and “SNR: configuration from a template through the console with a check” (snr-base, then by show running-config — hostname, management IP, ip default-gateway, subscriber VLAN)"
+      ]
+    },
     {
       "version": "1.11.0",
       "date": "2026-12-17",
